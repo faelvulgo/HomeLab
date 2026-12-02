@@ -1,0 +1,10 @@
+services:
+  bentopdf:
+    # GitHub Container Registry (Recomendado)
+    # Build self-hosted - ghcr.io/alam00000/bentopdf-simple:latest
+    # Build comercial   - ghcr.io/alam00000/bentopdf:latest
+    image: ghcr.io/alam00000/bentopdf-simple:latest
+    container_name: bentopdf
+    restart: unless-stopped
+    ports:
+      - '${TAILSCALE_IP:?defina TAILSCALE_IP no .env}:1300:8080'

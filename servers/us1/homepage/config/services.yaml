@@ -1,0 +1,100 @@
+- Monitoramento:
+    - Glance:
+        icon: glance.png
+        href: "http://{{HOMEPAGE_VAR_TAILSCALE_IP}}:8088"
+        description: Homepage Alternativa
+
+    - Portainer:
+        icon: portainer.png
+        href: "https://{{HOMEPAGE_VAR_TAILSCALE_IP}}:9443"
+        description: Gerenciamento Docker
+        server: my-docker
+        container: portainer
+        widget:
+          type: portainer
+          url: "https://{{HOMEPAGE_VAR_TAILSCALE_IP}}:9443"
+          env: 3                  # ID do ambiente no Portainer (normalmente 1 para local)
+          key: "{{HOMEPAGE_VAR_PORTAINER_KEY}}"
+
+    - Netdata:
+        icon: netdata.png
+        href: "http://{{HOMEPAGE_VAR_TAILSCALE_IP}}:19999"
+        description: Monitoramento do servidor
+        server: my-docker
+        container: netdata
+        widget:
+          type: netdata
+          url: "http://{{HOMEPAGE_VAR_TAILSCALE_IP}}:19999"
+
+    - Uptime Kuma:
+        icon: uptime-kuma.png
+        href: "http://{{HOMEPAGE_VAR_TAILSCALE_IP}}:3006"
+        description: Monitoramento de Serviços
+        widget:
+          type: uptimekuma
+          url: "http://{{HOMEPAGE_VAR_TAILSCALE_IP}}:3006"
+          key: "{{HOMEPAGE_VAR_UPTIMEKUMA_KEY}}"
+          slug: "homepage" # (Opcional) slug de uma Status Page específica
+
+    - File Browser:
+        icon: filebrowser.png
+        href: "http://{{HOMEPAGE_VAR_TAILSCALE_IP}}:8000"
+        description: Explorador de arquivos
+        widget:
+          type: filebrowser
+          url: "http://{{HOMEPAGE_VAR_TAILSCALE_IP}}:8000"
+          username: "{{HOMEPAGE_VAR_FILEBROWSER_USER}}"
+          password: "{{HOMEPAGE_VAR_FILEBROWSER_PASS}}"
+
+- Controle Financeiro:
+    - Actual Budget:
+        icon: actual-budget.png
+        href: "{{HOMEPAGE_VAR_ACTUAL_URL}}"
+        description: Controle financeiro
+        server: my-docker
+        container: actual_server
+
+    - LubeLogger:
+        icon: lubelogger.png
+        href: "http://{{HOMEPAGE_VAR_TAILSCALE_IP}}:3007"
+        description: Controle Veicular
+
+- DNS:
+    - AdGuard Home:
+        icon: adguard-home.png
+        href: "http://{{HOMEPAGE_VAR_TAILSCALE_IP}}:8085"
+        server: my-docker
+        container: adguard
+        description: Bloqueador de anúncios
+        widget:
+          type: adguard
+          url: "http://{{HOMEPAGE_VAR_TAILSCALE_IP}}:8085"
+          username: "{{HOMEPAGE_VAR_ADGUARD_USER}}"
+          password: "{{HOMEPAGE_VAR_ADGUARD_PASS}}"
+
+- VPN:
+    - Tailscale:
+        icon: tailscale.png
+        href: https://login.tailscale.com/admin/machines
+        description: Tailnet Management
+        widget:
+          type: tailscale
+          deviceid: "{{HOMEPAGE_VAR_TAILSCALE_DEVICE_ID}}"
+          key: "{{HOMEPAGE_VAR_TAILSCALE_API_KEY}}"
+
+- Nuvem:
+    - Nextcloud:
+        icon: nextcloud.png
+        href: "http://{{HOMEPAGE_VAR_TAILSCALE_IP}}:8084"
+        description: Armazenamento em Nuvem
+
+- Edição:
+    - BentoPDF:
+        icon: bentopdf.png
+        href: "http://{{HOMEPAGE_VAR_TAILSCALE_IP}}:1300"
+        description: Editor de PDF
+
+    - Transmute:
+        icon: mdi-swap-horizontal
+        href: "http://{{HOMEPAGE_VAR_TAILSCALE_IP}}:3313"
+        description: Conversor de arquivos

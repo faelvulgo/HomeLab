@@ -1,0 +1,21 @@
+services:
+  homepage:
+    image: ghcr.io/gethomepage/homepage:latest
+    container_name: homepage
+    ports:
+      - "${TAILSCALE_IP:?defina TAILSCALE_IP no .env}:3000:3000"
+    env_file: .env   # variáveis HOMEPAGE_VAR_* usadas nos arquivos de config
+    volumes:
+      - ./config:/app/config
+      - ./config/images:/app/public/images
+    environment:
+      # Hosts permitidos a acessar o painel (IP Tailscale + porta)
+      HOMEPAGE_ALLOWED_HOSTS: "${TAILSCALE_IP}:3000"
+    restart: unless-stopped
+    networks:
+      - default
+      - socket_net
+
+networks:
+  socket_net:
+    external: true

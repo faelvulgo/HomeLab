@@ -1,0 +1,6 @@
+# EXEMPLO (não veio nos arquivos originais): copie para docker.yaml e ajuste.
+# Acesso ao Docker via socket-proxy (somente leitura) — veja ../../docker-proxy
+# O nome "my-docker" é referenciado em services.yaml (server: my-docker)
+my-docker:
+  host: docker_socket_proxy
+  port: 2375

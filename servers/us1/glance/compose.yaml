@@ -1,0 +1,21 @@
+services:
+  glance:
+    image: glanceapp/glance:latest
+    container_name: glance
+    restart: unless-stopped
+    ports:
+      - "${TAILSCALE_IP:?defina TAILSCALE_IP no .env}:8088:8080"   # mude a porta da esquerda se 8088 já estiver em uso
+    env_file: .env
+    environment:
+      - TZ=America/Sao_Paulo
+    volumes:
+      - ./config:/app/config
+      - ./assets:/app/assets
+      - /etc/localtime:/etc/localtime:ro
+      # Widget "docker-containers" (lista containers e status)
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      # Widget "server-stats": expõe o disco do host (somente leitura)
+      - /:/mnt/host:ro
+    # Para ver discos de outros mountpoints (ex.: /mnt/hd2), adicione:
+    #   - /mnt/hd2:/mnt/hd2:ro
+    # e declare em config/glance.yml, em "mountpoints".

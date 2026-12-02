@@ -1,0 +1,16 @@
+services:
+  uptime-kuma:
+    image: louislam/uptime-kuma:1
+    container_name: uptime-kuma
+    restart: unless-stopped
+    ports:
+      - "${TAILSCALE_IP:?defina TAILSCALE_IP no .env}:3006:3001"
+    volumes:
+      - ./data:/app/data
+    networks:
+      - default
+      - socket_net
+
+networks:
+  socket_net:
+    external: true

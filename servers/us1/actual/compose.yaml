@@ -1,0 +1,28 @@
+services:
+  actual_server:
+    image: ghcr.io/actualbudget/actual-server:latest
+    container_name: actual_server
+    ports:
+      - "127.0.0.1:5006:5006"
+    volumes:
+      - ./data:/data
+    restart: unless-stopped
+
+  # Reverse proxy HTTPS (certificado emitido pelo Tailscale para o FQDN da máquina)
+  caddy:
+    image: caddy:latest
+    container_name: caddy
+    restart: unless-stopped
+    network_mode: host
+    environment:
+      - TS_FQDN=${TS_FQDN:?defina TS_FQDN no .env}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile
+      - ./${TS_FQDN}.crt:/etc/caddy/certs/${TS_FQDN}.crt:ro
+      - ./${TS_FQDN}.key:/etc/caddy/certs/${TS_FQDN}.key:ro
+      - caddy_data:/data
+      - caddy_config:/config
+
+volumes:
+  caddy_data:
+  caddy_config:

@@ -1,0 +1,7 @@
+# Exemplo de Caddyfile — copie para "Caddyfile" e ajuste se necessário.
+# Os certificados são gerados com:  sudo tailscale cert <TS_FQDN>
+# e devem ficar nesta pasta como <TS_FQDN>.crt e <TS_FQDN>.key
+{$TS_FQDN} {
+	tls /etc/caddy/certs/{$TS_FQDN}.crt /etc/caddy/certs/{$TS_FQDN}.key
+	reverse_proxy 127.0.0.1:5006
+}

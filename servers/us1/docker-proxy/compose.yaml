@@ -1,0 +1,21 @@
+# Proxy somente-leitura para o socket do Docker.
+# Serve para widgets (Homepage, Uptime Kuma) consultarem containers sem acesso direto ao docker.sock.
+services:
+  socket-proxy:
+    image: tecnativa/docker-socket-proxy:latest
+    container_name: docker_socket_proxy
+    restart: unless-stopped
+    environment:
+      - CONTAINERS=1
+      - INFO=1
+      - VERSION=1
+      - POST=0
+      - DELETE=0
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+    networks:
+      - socket_net
+
+networks:
+  socket_net:
+    name: socket_net

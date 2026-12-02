@@ -1,0 +1,432 @@
+server:
+  host: 0.0.0.0
+  port: 8080
+  assets-path: /app/assets
+
+branding:
+  hide-footer: true
+  logo-text: "US1"
+
+theme:
+  background-color: 240 8 9
+  primary-color: 43 59 81
+  positive-color: 61 66 44
+  negative-color: 6 96 59
+  contrast-multiplier: 1.1
+
+pages:
+  - name: Home
+    columns:
+      # ---------------- Coluna esquerda ----------------
+      - size: small
+        widgets:
+          - type: clock
+            hour-format: 24h
+            timezones:
+              - timezone: UTC
+                label: UTC
+              - timezone: America/New_York
+                label: Nova York
+              - timezone: Europe/London
+                label: Londres
+
+          - type: calendar
+            first-day-of-week: sunday
+
+          - type: weather
+            location: ${WEATHER_LOCATION}
+            units: metric
+            hour-format: 24h
+
+          - type: to-do
+
+      # ---------------- Coluna central ----------------
+      - size: full
+        widgets:
+          - type: search
+            search-engine: google
+            autofocus: true
+            new-tab: true
+            bangs:
+              - title: YouTube
+                shortcut: "!yt"
+                url: https://www.youtube.com/results?search_query={QUERY}
+              - title: GitHub
+                shortcut: "!gh"
+                url: https://github.com/search?q={QUERY}
+              - title: Docker Hub
+                shortcut: "!dh"
+                url: https://hub.docker.com/search?q={QUERY}
+
+          - type: bookmarks
+            groups:
+              - title: Monitoramento
+                color: 200 60 55
+                links:
+                  - title: Portainer
+                    url: https://${SERVER_IP}:9443
+                    icon: di:portainer
+                  - title: Netdata
+                    url: http://${SERVER_IP}:19999
+                    icon: di:netdata
+                  - title: Uptime Kuma
+                    url: http://${SERVER_IP}:3006
+                    icon: di:uptime-kuma
+                  - title: File Browser
+                    url: http://${SERVER_IP}:8000
+                    icon: di:filebrowser
+
+              - title: Finanças e Veículo
+                color: 140 50 50
+                links:
+                  - title: Actual Budget
+                    url: ${ACTUAL_URL}
+                    icon: di:actual-budget
+                  - title: LubeLogger
+                    url: http://${SERVER_IP}:3007
+                    icon: di:lubelogger
+
+              - title: Rede e Nuvem
+                color: 30 80 55
+                links:
+                  - title: AdGuard Home
+                    url: http://${SERVER_IP}:8085
+                    icon: di:adguard-home
+                  - title: Tailscale
+                    url: https://login.tailscale.com/admin/machines
+                    icon: di:tailscale
+                  - title: Nextcloud
+                    url: http://${SERVER_IP}:8084
+                    icon: di:nextcloud
+                  - title: Immich
+                    url: http://${SERVER_IP}:3036
+                    icon: di:immich
+
+              - title: Edição
+                color: 280 50 60
+                links:
+                  - title: BentoPDF
+                    url: http://${SERVER_IP}:1300
+                    icon: mdi:file-pdf-box
+                  - title: Transmute
+                    url: http://${SERVER_IP}:3313
+                    icon: mdi:swap-horizontal
+
+              - title: Servidor Minecraft
+                color: 140 50 50
+                links:
+                  - title: Minecraft
+                    url: ${MINECRAFT_URL}
+                    icon: di:minecraft
+
+          - type: monitor
+            cache: 1m
+            title: Status dos serviços
+            sites:
+              - title: Portainer
+                url: https://${SERVER_IP}:9443
+                icon: di:portainer
+                allow-insecure: true
+              - title: Netdata
+                url: http://${SERVER_IP}:19999
+                icon: di:netdata
+              - title: Uptime Kuma
+                url: http://${SERVER_IP}:3006
+                icon: di:uptime-kuma
+              - title: File Browser
+                url: http://${SERVER_IP}:8000
+                icon: di:filebrowser
+              - title: Actual Budget
+                url: ${ACTUAL_URL}
+                icon: di:actual-budget
+              - title: LubeLogger
+                url: http://${SERVER_IP}:3007
+                icon: mdi:car
+              - title: AdGuard Home
+                url: http://${SERVER_IP}:8085
+                icon: di:adguard-home
+              - title: Nextcloud
+                url: http://${SERVER_IP}:8084
+                icon: di:nextcloud
+                alt-status-codes: [302, 400]
+              - title: Immich
+                url: http://${SERVER_IP}:3036
+                icon: di:immich
+              - title: BentoPDF
+                url: http://${SERVER_IP}:1300
+                icon: mdi:file-pdf-box
+              - title: Transmute
+                url: http://${SERVER_IP}:3313
+                icon: mdi:swap-horizontal
+
+      # ---------------- Coluna direita ----------------
+      - size: small
+        widgets:
+          - type: server-stats
+            servers:
+              - type: local
+                name: Ubuntu Server 1
+                hide-swap-when-empty: true
+                mountpoints:
+                  "/mnt/host":
+                    name: Raiz
+
+          - type: markets
+            title: Mercado
+            markets:
+              - symbol: USDBRL=X
+                name: Dólar
+              - symbol: EURBRL=X
+                name: Euro
+              - symbol: ^BVSP
+                name: Ibovespa
+              - symbol: BTC-USD
+                name: Bitcoin
+
+          - type: releases
+            title: Novas versões
+            cache: 12h
+            repositories:
+              - portainer/portainer
+              - AdguardTeam/AdGuardHome
+              - louislam/uptime-kuma
+              - actualbudget/actual
+              - hargata/lubelog
+              - nextcloud/server
+              - netdata/netdata
+              - glanceapp/glance
+  - name: Servidor
+    columns:
+      - size: small
+        widgets:
+          - type: server-stats
+            servers:
+              - type: local
+                name: Ubuntu Server 1
+                hide-swap-when-empty: true
+                mountpoints:
+                  "/mnt/host":
+                    name: Raiz
+                  # "/mnt/hd2":
+                  #   name: HD Extra
+
+          - type: dns-stats
+            service: adguard
+            url: http://${SERVER_IP}:8085
+            username: ${ADGUARD_USER}
+            password: ${ADGUARD_PASS}
+            hour-format: 24h
+
+          - type: custom-api
+            title: Immich stats
+            cache: 1d
+            url: http://${SERVER_IP}:3036/api/server/statistics
+            headers:
+              x-api-key: ${IMMICH_API_KEY}
+              Accept: application/json
+            template: |
+              <div class="flex justify-between text-center">
+                <div>
+                    <div class="color-highlight size-h3">{{ .JSON.Int "photos" | formatNumber }}</div>
+                    <div class="size-h6">PHOTOS</div>
+                </div>
+                <div>
+                    <div class="color-highlight size-h3">{{ .JSON.Int "videos" | formatNumber }}</div>
+                    <div class="size-h6">VIDEOS</div>
+                </div>
+                <div>
+                    <div class="color-highlight size-h3">{{ div (.JSON.Int "usage" | toFloat) 1073741824 | toInt | formatNumber }}GB</div>
+                    <div class="size-h6">USAGE</div>
+                </div>
+                </div>
+
+          - type: custom-api
+            title: Tailscale Devices
+            title-url: https://login.tailscale.com/admin/machines
+            url: https://api.tailscale.com/api/v2/tailnet/-/devices
+            headers:
+              Authorization: Bearer ${TAILSCALE_API_KEY}
+            cache: 10m
+            options:
+              # collapseAfter: 4
+              # disableOfflineIndicator: true
+              # disableUpdateIndicator: true
+              # prioritiseTags: true
+            template: |
+              <style>
+                .device-info-container-tailscale {
+                  position: relative;
+                  overflow: hidden;
+                  height: 1.5em;
+                }
+
+                .device-info-tailscale {
+                  display: flex;
+                  transition: transform 0.2s ease, opacity 0.2s ease;
+                }
+
+                .device-ip-tailscale {
+                  position: absolute;
+                  top: 0;
+                  left: 0;
+                  transform: translateY(-100%);
+                  opacity: 0;
+                  transition: transform 0.2s ease, opacity 0.2s ease;
+                }
+
+                .device-info-container-tailscale:hover .device-info-tailscale {
+                  transform: translateY(100%);
+                  opacity: 0;
+                }
+
+                .device-info-container-tailscale:hover .device-ip-tailscale {
+                  transform: translateY(0);
+                  opacity: 1;
+                }
+
+                .update-indicator-tailscale {
+                  width: 8px;
+                  height: 8px;
+                  border-radius: 50%;
+                  background-color: var(--color-primary);
+                  display: inline-block;
+                  margin-left: 4px;
+                  vertical-align: middle;
+                }
+
+                .offline-indicator-tailscale {
+                  width: 8px;
+                  height: 8px;
+                  border-radius: 50%;
+                  background-color: var(--color-negative);
+                  display: inline-block;
+                  margin-left: 4px;
+                  vertical-align: middle;
+                }
+
+                .device-name-container-tailscale {
+                  display: flex;
+                  align-items: center;
+                  gap: 8px;
+                }
+
+                .indicators-container-tailscale {
+                  display: flex;
+                  align-items: center;
+                  gap: 4px;
+                }
+              </style>
+              <ul class="list list-gap-10 collapsible-container" data-collapse-after="{{ .Options.IntOr "collapseAfter" 3 }}">
+                {{ range .JSON.Array "devices" }}
+                <li>
+                  <div class="flex items-center gap-10">
+                    <div class="device-name-container-tailscale grow">
+                      <span class="size-h4 block text-truncate color-primary">
+                        {{ findMatch "^([^.]+)" (.String "name") }}
+                      </span>
+                      <div class="indicators-container-tailscale">
+                        {{ if and (not ($.Options.BoolOr "disableUpdateIndicator" false)) (.Bool "updateAvailable") }}
+                        <span class="update-indicator-tailscale" data-popover-type="text" data-popover-text="Update Available"></span>
+                        {{ end }}
+
+                        {{ if not ($.Options.BoolOr "disableOfflineIndicator" false) }}
+                        {{ $lastSeen := .String "lastSeen" | parseTime "rfc3339" }}
+                        {{ if not ($lastSeen.After (offsetNow "-10s")) }}
+                        {{ $lastSeenTimezoned := $lastSeen.In now.Location }}
+                        <span class="offline-indicator-tailscale" data-popover-type="text"
+                          data-popover-text="Offline - Last seen {{ $lastSeenTimezoned.Format " Jan 2 3:04pm" }}"></span>
+                        {{ end }}
+                        {{ end }}
+
+                      </div>
+                    </div>
+                  </div>
+                  <div class="device-info-container-tailscale">
+                    <ul class="list-horizontal-text device-info-tailscale">
+                      <li>{{ .String "os" }}</li>
+                      <li>
+                        {{ if and ($.Options.BoolOr "prioritiseTags" false) (.Exists "tags.0") }}
+                          {{ trimPrefix "tag:" (.String "tags.0") }}
+                        {{ else }}
+                          {{ .String "user" }}
+                        {{ end }}
+                      </li>
+                    </ul>
+                    <div class="device-ip-tailscale">
+                      {{ .String "addresses.0"}}
+                    </div>
+                  </div>
+                </li>
+                {{ end }}
+              </ul>
+
+      - size: full
+        widgets:
+          - type: docker-containers
+            title: Containers
+            hide-by-default: false
+            cache: 30s
+
+      - size: small
+        widgets:
+          - type: reddit
+            subreddit: selfhosted
+            style: vertical-list
+            limit: 8
+            collapse-after: 4
+          - type: reddit
+            subreddit: homelab
+            style: vertical-list
+            limit: 6
+            collapse-after: 4
+          - type: reddit
+            subreddit: autohospedagem
+            style: vertical-list
+            limit: 8
+            collapse-after: 4
+  - name: Notícias
+    columns:
+      - size: small
+        widgets:
+          - type: weather
+            location: ${WEATHER_LOCATION}
+            units: metric
+            hour-format: 24h
+
+          - type: reddit
+            subreddit: homelab
+            limit: 10
+            collapse-after: 5
+
+      - size: full
+        widgets:
+          - type: rss
+            title: Tecnologia
+            style: detailed-list
+            limit: 15
+            collapse-after: 8
+            cache: 30m
+            feeds:
+              - url: https://tecnoblog.net/feed/
+                title: Tecnoblog
+              - url: https://www.theverge.com/rss/index.xml
+                title: The Verge
+              - url: https://feeds.arstechnica.com/arstechnica/index
+                title: Ars Technica
+
+      - size: small
+        widgets:
+          - type: reddit
+            subreddit: selfhosted
+            style: vertical-list
+            limit: 10
+            collapse-after: 5
+
+          - type: markets
+            markets:
+              - symbol: USDBRL=X
+                name: Dólar
+              - symbol: ^BVSP
+                name: Ibovespa
+              - symbol: BTC-USD
+                name: Bitcoin

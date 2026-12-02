@@ -1,0 +1,34 @@
+services:
+  filebrowser:
+    container_name: filebrowser
+    image: filebrowser/filebrowser:latest
+    networks:
+      - filebrowser
+    ports:
+      - ${TAILSCALE_IP:?defina TAILSCALE_IP no .env}:8000:80
+    volumes:
+      - /opt/server:/srv
+      - filebrowser:/flux/vault
+    environment:
+      - FB_REDIS_CACHE_URL=redis://default:${FILEBROWSER_REDIS_PASSWORD:?defina a senha do Redis no .env}@redis:6379 # use rediss:// para SSL
+    restart: unless-stopped
+
+  redis:
+    container_name: redis
+    image: redis:latest
+    networks:
+      - filebrowser
+    command:
+      - sh
+      - -c
+      - |
+        cat > /tmp/users.acl <<EOF
+        user default on >${FILEBROWSER_REDIS_PASSWORD} ~* +@all
+        EOF
+        redis-server --aclfile /tmp/users.acl
+
+networks:
+  filebrowser:
+
+volumes:
+  filebrowser:

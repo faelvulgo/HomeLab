@@ -1,0 +1,40 @@
+title: US1 - Ubuntu Server 1
+description: Esta é a página inicial do meu servidor Ubuntu 1, para facilitar o acesso aos serviços.
+
+theme: dark
+color: cyan
+
+layout:
+  - Monitoramento:
+      style: row
+      columns: 1
+
+  - Controle Financeiro:
+      style: row
+      columns: 1
+
+  - DNS:
+      style: row
+      columns: 1
+
+  - Jogos:
+      style: row
+      columns: 1
+
+  - VPN:
+      style: row
+      columns: 1
+
+  - Comunicação:
+      style: row
+      columns: 1
+
+  - Nuvem:
+      style: row
+      columns: 1
+
+  - Edição:
+      style: row
+      columns: 1
+
+headerStyle: boxedWidgets
