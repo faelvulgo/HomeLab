@@ -8,7 +8,6 @@ flowchart TD
     US2 --> Tailscale
     US2 --> Playit
     US2 --> Docker
-    Docker --> Servidor de jogos
 ```
 
 | Componente | Local | Função |
