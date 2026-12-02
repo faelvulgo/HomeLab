@@ -24,7 +24,6 @@ flowchart TB
         A2[Nuvem e mídia<br/>Nextcloud, Immich]
         A3[Ferramentas<br/>BentoPDF, Transmute, File Browser]
         A4[Rede<br/>AdGuard Home]
-        A5[Jogos<br/>Minecraft Paper]
     end
     subgraph Observabilidade
         O1[Homepage]
@@ -47,7 +46,7 @@ flowchart TB
 | Servidor | Papel | No host | Em Docker |
 |----------|-------|---------|-----------|
 | Ubuntu Server 1 | Principal: finanças, nuvem, ferramentas, monitoramento, DNS | Tailscale, Playit | 15+ containers (veja [services.md](services.md)) |
-| Ubuntu Server 2 | Minecraft | Tailscale, Playit | Minecraft Paper |
+| Ubuntu Server 2 | Tailscale, Playit |
 | CasaOS Server | Serviços gerenciados pelo CasaOS | — | — |
 
 ## Redes Docker
