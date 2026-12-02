@@ -1,6 +1,6 @@
 # 🏠 Homelab
 
-Documentação e arquivos de configuração do meu homelab: servidores Ubuntu rodando Docker, acesso remoto privado via Tailscale e um servidor de Minecraft exposto por túnel.
+Documentação e arquivos de configuração do meu homelab: servidores Ubuntu rodando Docker, acesso remoto privado via Tailscale.
 
 > ⚠️ **Todos os segredos, IPs, domínios e senhas foram removidos ou substituídos por variáveis.**
 > Cada serviço traz um `.env.example` com os valores que você precisa preencher.
@@ -24,7 +24,6 @@ Documentação e arquivos de configuração do meu homelab: servidores Ubuntu ro
 | Servidores | 2× Ubuntu Server + 1× CasaOS Server |
 | Orquestração | Docker + Docker Compose (um `compose.yaml` por serviço) |
 | Acesso remoto | [Tailscale](https://tailscale.com) — serviços ouvem apenas no IP da tailnet |
-| Exposição pública | Somente o Minecraft, via túnel [Playit.gg](https://playit.gg) |
 | Dashboards | Homepage e Glance |
 | Monitoramento | Netdata, Uptime Kuma, Portainer |
 
@@ -45,15 +44,12 @@ flowchart TD
 
 ## Modelo de acesso
 
-Os serviços do **Ubuntu Server 1** são acessados pela tailnet, em `IP_TAILSCALE:PORTA`. O Actual Budget é a exceção de formato: passa por um Caddy com certificado do Tailscale e é acessado por HTTPS no FQDN da máquina. O Minecraft é o único item acessível de fora, via Playit.
+Os serviços do **Ubuntu Server 1** são acessados pela tailnet, em `IP_TAILSCALE:PORTA`. O Actual Budget é a exceção de formato: passa por um Caddy com certificado do Tailscale e é acessado por HTTPS no FQDN da máquina.
 
 ```mermaid
 flowchart LR
     US1[Ubuntu Server 1]
     US1 --> TS[Tailscale<br/>100.x.y.z]
-    US1 --> PY[Playit.gg]
-
-    PY -->|túnel público| MC[Minecraft Paper]
 
     TS -->|FQDN HTTPS via Caddy| Actual[Actual Budget]
     TS -->|:8085| AdGuard[AdGuard Home]
@@ -78,7 +74,6 @@ Roda a maior parte dos serviços em containers Docker, além de Tailscale e Play
 ```mermaid
 flowchart TD
     US1[Ubuntu Server 1]
-    US1 --> Playit
     US1 --> Tailscale
     US1 --> Docker
 
@@ -89,7 +84,6 @@ flowchart TD
     Docker --> Actual[Actual Budget]
     Docker --> Lube[LubeLogger]
     Docker --> AdGuard[AdGuard Home]
-    Docker --> MC[Minecraft Paper]
     Docker --> Next[Nextcloud]
     Docker --> Bento[BentoPDF]
     Docker --> Proxy[Docker Socket Proxy]
@@ -106,15 +100,12 @@ flowchart TD
 
 ### Ubuntu Server 2
 
-Dedicado ao Minecraft.
-
 ```mermaid
 flowchart TD
     US2[Ubuntu Server 2]
     US2 --> Tailscale
     US2 --> Playit
     US2 --> Docker
-    Docker --> MC[Minecraft Paper]
 ```
 
 ### CasaOS Server
@@ -136,7 +127,6 @@ Todos os serviços do Ubuntu Server 1. Porta = porta no IP do Tailscale.
 | [Homepage](https://gethomepage.dev) | Dashboard de acesso aos serviços | 3000 | [`homepage`](servers/us1/homepage) |
 | [Immich](https://immich.app) | Backup e galeria de fotos (sem ML) | 3036 | [`immich`](servers/us1/immich) |
 | [LubeLogger](https://lubelogger.com) | Controle de manutenção veicular | 3007 | [`lubelogger`](servers/us1/lubelogger) |
-| Minecraft Paper | Servidor de Minecraft (via Playit) | — | — ¹ |
 | [Netdata](https://www.netdata.cloud) | Monitoramento do host em tempo real | 19999 | [`netdata`](servers/us1/netdata) |
 | [Nextcloud](https://nextcloud.com) | Nuvem pessoal (MariaDB + Redis) | 8084 | [`nextcloud`](servers/us1/nextcloud) |
 | [Portainer](https://www.portainer.io) | Gerenciamento do Docker | 9443 | [`portainer`](servers/us1/portainer) |
@@ -206,7 +196,6 @@ Resumo (detalhes em [`docs/security.md`](docs/security.md)):
 - Portas ligadas ao IP da tailnet ou ao `127.0.0.1` — nada exposto em `0.0.0.0`.
 - Segredos fora do Git: `.env` ignorado, apenas `.env.example` versionado.
 - Widgets que precisam do Docker usam um socket-proxy somente-leitura sempre que possível.
-- Único serviço público: Minecraft, isolado em túnel Playit.
 
 ## Documentação detalhada
 
