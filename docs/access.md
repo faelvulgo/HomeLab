@@ -8,8 +8,6 @@
 flowchart LR
     US1[Ubuntu Server 1]
     US1 --> TS[Tailscale · TAILSCALE_IP]
-    US1 --> PY[Playit.gg]
-    PY -->|endereço público do túnel| MC[Minecraft Paper]
 
     TS -->|https://FQDN| Actual[Actual Budget]
     TS -->|:8085| AdGuard[AdGuard Home]
@@ -43,7 +41,6 @@ flowchart LR
 | Portainer | `https://TAILSCALE_IP:9443` | `TAILSCALE_IP:9443` (+ `127.0.0.1:8000` Edge) | HTTPS (autoassinado) |
 | Transmute | `http://TAILSCALE_IP:3313` | `TAILSCALE_IP:3313` | HTTP |
 | Uptime Kuma | `http://TAILSCALE_IP:3006` | `TAILSCALE_IP:3006 → 3001` | HTTP |
-| Minecraft Paper | endereço do Playit | túnel Playit | TCP |
 
 O tráfego HTTP "puro" não é um problema na prática porque trafega dentro do túnel WireGuard do Tailscale (criptografado ponta a ponta).
 
