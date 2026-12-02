@@ -54,14 +54,8 @@ Interface web para gerenciar containers, volumes e redes.
 ### Docker Socket Proxy
 Expõe apenas `CONTAINERS`, `INFO` e `VERSION` da API do Docker, em modo leitura (`POST=0`, `DELETE=0`).
 
-## Jogos
-
-### Minecraft Paper
-Servidor Paper com acesso público via Playit.gg. Presente no Ubuntu Server 1 e no Ubuntu Server 2. *Compose não incluído neste repositório ainda.*
-
 ## Instalados no host
 
 | Software | Função |
 |----------|--------|
 | Tailscale | VPN mesh (WireGuard); IP e FQDN usados por todos os serviços |
-| Playit | Túnel reverso para o Minecraft |
