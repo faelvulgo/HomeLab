@@ -46,10 +46,6 @@ flowchart LR
     D1 -->|WireGuard| N2
 ```
 
-## Exposição pública
-
-Apenas o servidor de Minecraft é alcançável pela internet, por um túnel reverso do **Playit.gg**: o agente do Playit no servidor abre a conexão de saída, e jogadores entram pelo endereço público do túnel. Nenhuma porta é aberta no roteador.
-
 ## DNS
 
 O AdGuard Home (porta 8085 na tailnet) funciona como bloqueador de anúncios/DNS.
